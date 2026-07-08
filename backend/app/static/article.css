@@ -1,0 +1,107 @@
+/* ===== 学术期刊 PDF 排版样式 ===== */
+
+/* 页面设置 */
+@page {
+  size: A4;
+  margin: 2.54cm 3.18cm 2.54cm 3.18cm; /* 上下2.54cm 左右3.18cm */
+
+  @top-center {
+    content: string(header);
+    font-size: 9pt;
+    color: #666;
+  }
+
+  @bottom-center {
+    content: counter(page);
+    font-size: 9pt;
+  }
+}
+
+/* 单栏/双栏 */
+body.columns-1 main {
+  column-count: 1;
+}
+body.columns-2 main {
+  column-count: 2;
+  column-gap: 1.5em;
+}
+
+/* 字体 */
+body {
+  font-family: "SimSun", "宋体", serif;
+  font-size: 10pt;
+  line-height: 1.8;
+  color: #000;
+}
+
+/* 标题 */
+.article-title {
+  font-size: 16pt;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+
+/* 作者 */
+.authors {
+  text-align: center;
+  margin-bottom: 1em;
+}
+
+/* 摘要 */
+.abstract h2 {
+  font-size: 12pt;
+  margin-bottom: 0.3em;
+}
+
+/* 章节标题 */
+h2 { font-size: 14pt; font-weight: bold; }
+h3 { font-size: 12pt; font-weight: bold; }
+h4 { font-size: 11pt; font-weight: bold; }
+
+/* 图表 */
+figure {
+  break-inside: avoid;
+  margin: 1em 0;
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+}
+figcaption, .table-caption {
+  font-size: 9pt;
+  text-align: center;
+}
+
+/* 表格 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  break-inside: avoid;
+}
+table td, table th {
+  border: 1px solid #000;
+  padding: 4px 8px;
+}
+
+/* 公式 */
+.formula {
+  text-align: center;
+  margin: 1em 0;
+}
+.formula-number {
+  float: right;
+}
+
+/* 参考文献 */
+.references {
+  font-size: 9pt;
+}
+.references ol {
+  padding-left: 1.5em;
+}
+
+/* 页眉 */
+.page-header {
+  string-set: header content();
+}

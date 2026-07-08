@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ article.title }}</title>
+  <link rel="stylesheet" href="article.css">
+  {{ mathjax_script | safe }}
+</head>
+<body class="columns-{{ columns }} font-size-{{ font_size }} page-{{ page_size }}">
+
+  <!-- ===== 页眉 ===== -->
+  <header class="page-header">
+    <span class="journal-name">{{ article.title }}</span>
+    <span class="page-number"></span>
+  </header>
+
+  <!-- ===== 正文 ===== -->
+  <main>
+    <!-- 标题 -->
+    <h1 class="article-title">{{ article.title }}</h1>
+
+    <!-- 作者 -->
+    <div class="authors">
+      {% for author in article.authors %}
+      <span class="author">
+        {{ author.name }}
+        {% if author.orcid %}
+        <sup><a href="https://orcid.org/{{ author.orcid }}">ORCID</a></sup>
+        {% endif %}
+      </span>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- 摘要 -->
+    <section class="abstract">
+      <h2>摘要</h2>
+      <p>{{ article.abstract }}</p>
+    </section>
+
+    <!-- 关键词 -->
+    <div class="keywords">
+      <strong>关键词：</strong>
+      {{ article.keywords | join('；') }}
+    </div>
+
+    <!-- 正文章节 -->
+    {% for section in article.sections %}
+    <section class="section level-{{ section.level }}">
+      <h{{ section.level + 1 }}>{{ section.title }}</h{{ section.level + 1 }}>
+      {% for p in section.paragraphs %}
+      <p>{{ p }}</p>
+      {% endfor %}
+
+      <!-- 图片 -->
+      {% for fig in section.figures %}
+      <figure id="fig-{{ fig.id }}">
+        <img src="{{ fig.src }}" alt="{{ fig.caption }}">
+        <figcaption>图 {{ fig.number }} {{ fig.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+
+      <!-- 表格 -->
+      {% for table in section.tables %}
+      <div class="table-wrap" id="table-{{ table.id }}">
+        <table>
+          {% for row in table.rows %}
+          <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </table>
+        <p class="table-caption">表 {{ table.number }} {{ table.caption }}</p>
+      </div>
+      {% endfor %}
+
+      <!-- 公式 -->
+      {% for formula in section.formulas %}
+      <div class="formula" id="formula-{{ formula.id }}">
+        {{ formula.mathml }}
+        <span class="formula-number">({{ formula.number }})</span>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    <!-- 参考文献 -->
+    <section class="references">
+      <h2>参考文献</h2>
+      <ol>
+        {% for ref in article.references %}
+        <li id="ref-{{ ref.id }}">
+          {{ ref.authors | join(', ') }}. {{ ref.title }}[J].
+          {{ ref.journal }}, {{ ref.year }}{% if ref.volume %}, {{ ref.volume }}{% endif %}{% if ref.pages %}: {{ ref.pages }}{% endif %}.
+          {% if ref.doi %}<a href="https://doi.org/{{ ref.doi }}">DOI: {{ ref.doi }}</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </main>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="page-footer">
+    <span class="page-number"></span>
+  </footer>
+
+</body>
+</html>
